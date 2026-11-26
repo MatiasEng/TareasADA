@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{gray!10},
+    frame=single,
+    rulecolor=\color{gray!40},
+    breaklines=true,
+    showstringspaces=false
+}
+
+\title{\textbf{LEEME — Tarea 3: Cobertura de Vértices (\textit{Vertex Cover})}}
+\author{Análisis y Diseño de Algoritmos}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Requisitos y Dependencias}
+\begin{itemize}
+    \item \textbf{Python:} versión $\ge 3.9$. No requiere paquetes externos; utiliza únicamente la biblioteca estándar de Python (\texttt{argparse}, \texttt{itertools}, \texttt{random}, \texttt{statistics}, \texttt{time}, \texttt{gc}, \texttt{csv}, \texttt{unittest}).
+\end{itemize}
+
+\section{Estructura de Archivos}
+\begin{itemize}
+    \item \texttt{vertex\_cover.py}: Implementación de los algoritmos exactos ($V_1$ y $V_2$), interfaz CLI y generador de experimentos reproducibles.
+    \item \texttt{test\_vertex\_cover.py}: Suite de pruebas unitarias.
+    \item \texttt{ejemplos/figura1.txt}: Grafo de la Figura 1 del enunciado reetiquetado a $0\dots n-1$ ($n=6, m=7$).
+    \item \texttt{resultados/}: Archivos \texttt{.csv} y fragmentos \texttt{.tex} (\texttt{booktabs} y \texttt{pgfplots}) generados por los experimentos.
+\end{itemize}
+
+\section{Ejecución del Código y Pruebas}
+
+\subsection{1. Demostración rápida y ayuda}
+Ejecutar sin argumentos corre la demostración sobre el grafo de la Figura 1 y muestra la ayuda:
+\begin{lstlisting}[language=bash]
+python3 vertex_cover.py
+python3 vertex_cover.py demo
+python3 vertex_cover.py info
+\end{lstlisting}
+
+\subsection{2. Resolver instancias desde archivo (\texorpdfstring{$V_1$ y $V_2$}{V1 y V2})}
+Formato del archivo de entrada: primera línea \texttt{n m}, seguida de $m$ líneas \texttt{u v} con vértices en $0\dots n-1$ (se ignoran líneas vacías o que inicien con \texttt{\#}; \texttt{-} lee desde \texttt{stdin}).
+\begin{lstlisting}[language=bash]
+# V1 (decision/busqueda de tamano exacto k): metodos ramificacion | bruta | mejorada
+python3 vertex_cover.py v1 --grafo ejemplos/figura1.txt --k 2
+python3 vertex_cover.py v1 --grafo ejemplos/figura1.txt --k 2 --metodo bruta
+
+# V2 (cobertura minima): metodos incremental | bruta
+python3 vertex_cover.py v2 --grafo ejemplos/figura1.txt
+python3 vertex_cover.py v2 --grafo ejemplos/figura1.txt --metodo bruta
+\end{lstlisting}
+
+\subsection{3. Ejecutar las pruebas unitarias}
+\begin{lstlisting}[language=bash]
+python3 -m unittest -v
+\end{lstlisting}
+
+\subsection{4. Reproducir los experimentos}
+Los experimentos guardan automáticamente tablas CSV y fragmentos LaTeX en \texttt{resultados/}:
+\begin{lstlisting}[language=bash]
+# Pruebas rapidas de humo (3 repeticiones)
+python3 vertex_cover.py exp-a --rapido
+python3 vertex_cover.py exp-b --rapido
+
+# Experimentos completos del informe (10 repeticiones)
+python3 vertex_cover.py exp-a --reps 10 --bruta-extra 22 --salida resultados
+python3 vertex_cover.py exp-b --reps 10 --salida resultados
+python3 vertex_cover.py exp-c --reps 10 --salida resultados
+\end{lstlisting}
+
+
+
+\end{document}
+
